@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["G397USR63X.com.usealltimeapp.ios"],
+        "components": [
+          { "/": "/i/*", "comment": "Friend-invite links open the AllTime app" }
+        ]
+      }
+    ]
+  }
+}

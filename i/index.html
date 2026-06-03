@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're invited — AllTime</title>
+    <meta name="description" content="A friend invited you to AllTime — the health-forward super calendar.">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <!-- Open Graph (generic; per-handle prerender would need a server) -->
+    <meta property="og:title" content="You're invited to AllTime">
+    <meta property="og:description" content="Join me on AllTime — the calendar that plans around your life.">
+    <meta property="og:image" content="../logo.png">
+    <style>
+        :root {
+            --color-primary: #007AFF;
+            --color-background: #F2F2F7;
+            --color-card: #FFFFFF;
+            --color-gray-200: #E5E5EA;
+            --text-primary: #1C1C1E;
+            --text-secondary: #8E8E93;
+            --radius: 18px;
+            --radius-full: 9999px;
+            --shadow-card: 0 8px 24px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06);
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: #000000;
+                --color-card: #1C1C1E;
+                --color-gray-200: #424245;
+                --text-primary: #F2F2F7;
+                --text-secondary: #A9A9B3;
+            }
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background: var(--color-background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 24px;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+        .card {
+            background: var(--color-card);
+            border: 1px solid var(--color-gray-200);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            max-width: 420px; width: 100%;
+            padding: 40px 28px;
+            text-align: center;
+        }
+        .logo { height: 64px; width: auto; margin-bottom: 20px; }
+        .invited-by {
+            font-size: 1rem; color: var(--text-secondary); margin-bottom: 6px;
+        }
+        .handle {
+            font-family: var(--font-display);
+            font-size: 1.6rem; font-weight: 700; color: var(--text-primary);
+            margin-bottom: 18px; word-break: break-word;
+        }
+        h1 {
+            font-family: var(--font-display);
+            font-size: 1.35rem; font-weight: 700; line-height: 1.3;
+            margin-bottom: 10px;
+        }
+        p.sub {
+            font-size: 1rem; color: var(--text-secondary); line-height: 1.5;
+            margin-bottom: 28px;
+        }
+        .cta {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 0.5rem;
+            padding: 15px 28px;
+            background: var(--color-primary); color: #fff;
+            font-size: 1.05rem; font-weight: 600;
+            border-radius: var(--radius-full); text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0,122,255,0.35);
+            transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .cta:hover { transform: scale(1.04); }
+        .footnote {
+            margin-top: 18px; font-size: 0.82rem; color: var(--text-secondary);
+        }
+        .footnote a { color: var(--color-primary); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img class="logo" src="../logo.png" alt="AllTime">
+        <div id="inviter" hidden>
+            <p class="invited-by">You've been invited by</p>
+            <p class="handle" id="handle"></p>
+        </div>
+        <h1>Join me on AllTime</h1>
+        <p class="sub">The health-forward super calendar that plans around your life. Download the app, then we'll connect automatically.</p>
+        <a class="cta" id="cta" href="https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102">
+            Get AllTime on the App Store
+        </a>
+        <p class="footnote">Already have the app? <a id="openapp" href="#">Open AllTime</a></p>
+    </div>
+
+    <script>
+        // Read the inviter handle from the path (/i/<handle>) or ?h= fallback.
+        (function () {
+            var parts = window.location.pathname.split('/').filter(Boolean); // ["i", "<handle>"]
+            var handle = (parts.length >= 2 && parts[0] === 'i') ? decodeURIComponent(parts[1]) : '';
+            if (!handle) {
+                var q = new URLSearchParams(window.location.search).get('h');
+                if (q) handle = q;
+            }
+            handle = handle.replace(/^@/, '');
+            if (handle) {
+                document.getElementById('handle').textContent = '@' + handle;
+                document.getElementById('inviter').hidden = false;
+                // Installed-app fallback via the registered custom scheme.
+                document.getElementById('openapp').href =
+                    'com.usealltimeapp.alltime://invite?from=' + encodeURIComponent(handle);
+            } else {
+                document.getElementById('openapp').href = 'com.usealltimeapp.alltime://invite';
+            }
+        })();
+    </script>
+</body>
+</html>

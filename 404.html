@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllTime</title>
+    <link rel="icon" type="image/png" href="/logo.png">
+    <style>
+        :root {
+            --color-primary: #007AFF;
+            --color-background: #F2F2F7;
+            --text-primary: #1C1C1E;
+            --text-secondary: #8E8E93;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root { --color-background: #000; --text-primary: #F2F2F7; --text-secondary: #A9A9B3; }
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body); background: var(--color-background); color: var(--text-primary);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 24px; text-align: center;
+        }
+        img { height: 64px; margin-bottom: 20px; }
+        h1 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 10px; }
+        p { color: var(--text-secondary); margin-bottom: 24px; }
+        a.btn {
+            display: inline-block; padding: 13px 26px; background: var(--color-primary);
+            color: #fff; font-weight: 600; border-radius: 9999px; text-decoration: none;
+        }
+    </style>
+    <script>
+        // GitHub Pages serves this 404.html for any unmatched path. Friend-invite links use
+        // the path form /i/<handle>, which has no static file — redirect those into the /i/
+        // landing page (which reads the handle client-side), preserving the handle as ?h=.
+        (function () {
+            var parts = window.location.pathname.split('/').filter(Boolean);
+            if (parts.length >= 2 && parts[0] === 'i') {
+                var handle = encodeURIComponent(parts[1].replace(/^@/, ''));
+                window.location.replace('/i/?h=' + handle);
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div>
+        <img src="/logo.png" alt="AllTime">
+        <h1>Page not found</h1>
+        <p>The page you're looking for doesn't exist.</p>
+        <a class="btn" href="/">Go to AllTime</a>
+    </div>
+</body>
+</html>
