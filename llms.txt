@@ -1,0 +1,22 @@
+# AllTime
+
+> AllTime is a health-forward super calendar for iPhone and Mac. Workouts, goals, and nutrition live on one timeline with your events, synced with Apple, Google, and Outlook calendars, and built around your day from Rise to Rest.
+
+## Key facts
+
+- Platforms: iOS (iPhone) and macOS. One purchase covers both.
+- The timeline runs from Rise (when you wake) to Rest (when you sleep) instead of midnight to midnight, with Day, Week, Month, and Year views.
+- Calendar sync: Apple Calendar, Google Calendar, and Microsoft Outlook, two-way.
+- Health: Apple Watch and Garmin workout sync with 45+ workout types, Apple Health integration, nutrition tracking with photo analysis backed by Gemini and USDA data, cycle tracking, and goal streaks including avoidance goals (tracking what you choose not to do).
+- AI features, all shipped: an AI chat assistant that creates and reschedules events, finds free time, and builds goals and routines; Rise and Rest daily briefings; an AI nutrition coach; an AI workout coach; smart schedule suggestions.
+- Pricing (USD): AllTime Premium at $14.99 per month or $99.99 per year; Premium Family at $149.99 per year through Apple Family Sharing; Premium Lifetime at $349 one time.
+- App Store: https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102
+
+## Pages
+
+- [Home](https://usealltimeapp.com/): product overview
+- [FAQ](https://usealltimeapp.com/faq.html): setup help, feature explanations, known limitations, how-to guides
+- [Press kit](https://usealltimeapp.com/press/): brand assets, screenshots, founder bio
+- [Support](https://usealltimeapp.com/support/): contact and help
+- [Privacy](https://usealltimeapp.com/privacy/): privacy policy
+- [Terms](https://usealltimeapp.com/terms/): terms of service
