@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>AllTime: Your Health, On Your Calendar</title>
+    <meta name="description" content="AllTime is a health-forward super calendar for iPhone and Mac. Workouts, goals, and nutrition live on one timeline built around your day, from Rise to Rest.">
+    <meta name="theme-color" content="#050507">
+    <link rel="icon" type="image/png" href="/v2/assets/img/icon-160.png">
+
+    <!-- OG tags for private link previews only; page is noindexed -->
+    <meta property="og:title" content="AllTime: Your Health, On Your Calendar">
+    <meta property="og:description" content="A health-forward super calendar for iPhone and Mac. Workouts, goals, and nutrition on one timeline, from Rise to Rest.">
+    <meta property="og:image" content="https://usealltimeapp.com/screenshots/mockups/01-Timeline.png">
+    <meta property="og:url" content="https://usealltimeapp.com/v2/">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "AllTime",
+      "operatingSystem": "iOS, macOS",
+      "applicationCategory": "HealthApplication",
+      "applicationSubCategory": "Calendar",
+      "description": "AllTime is a health-forward super calendar for iPhone and Mac. Workouts, goals, and nutrition on one timeline, with Apple, Google, and Outlook calendar sync.",
+      "url": "https://usealltimeapp.com/",
+      "installUrl": "https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102",
+      "screenshot": "https://usealltimeapp.com/screenshots/mockups/01-Timeline.png",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "14.99",
+        "highPrice": "349.00",
+        "offerCount": "4"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AllTime",
+        "url": "https://usealltimeapp.com/",
+        "logo": "https://usealltimeapp.com/assets/brand/AllTime-Icon.png"
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+
+            --bg-0: #050507;
+            --bg-1: #0b0b12;
+            --text-hi: rgba(255, 255, 255, 0.95);
+            --text-mid: rgba(255, 255, 255, 0.70);
+            --text-low: rgba(255, 255, 255, 0.45);
+
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-bg-hover: rgba(255, 255, 255, 0.09);
+            --glass-border: rgba(255, 255, 255, 0.12);
+
+            --gradient-sunrise: linear-gradient(45deg, #1c75bc 0%, #ec008c 30%, #f26522 65%, #f9ed32 100%);
+            --gradient-sunrise-text: linear-gradient(45deg, #3b9be8 0%, #ec008c 35%, #f26522 70%, #f9ed32 100%);
+
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+
+            --radius-card: 20px;
+            --radius-pill: 9999px;
+
+            --section-pad: clamp(80px, 12vw, 160px);
+            --content-width: 1120px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-0);
+            color: var(--text-hi);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: rgba(236, 0, 140, 0.4); }
+
+        a { color: inherit; }
+
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, 0.7);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        /* ===== Background layers ===== */
+
+        #constellation-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+
+        .v2-veil {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(8, 9, 16, 0.35) 0%, rgba(5, 5, 8, 0.78) 100%);
+            pointer-events: none;
+        }
+
+        main, footer { position: relative; z-index: 1; }
+
+        /* ===== Glass recipe ===== */
+
+        .glass {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-card);
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .glass { background: rgba(14, 14, 22, 0.88); }
+            header.v2-header { background: rgba(8, 8, 12, 0.92); }
+        }
+
+        /* ===== Header ===== */
+
+        header.v2-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            background: rgba(8, 8, 12, 0.35);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        header.v2-header.scrolled {
+            background: rgba(8, 8, 12, 0.65);
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: var(--content-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-lockup img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .brand-lockup span {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        nav.header-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav.header-nav a.nav-link {
+            text-decoration: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            transition: color 0.2s ease;
+        }
+
+        nav.header-nav a.nav-link:hover { color: var(--text-hi); }
+
+        .btn-pill {
+            display: inline-block;
+            background: #ffffff;
+            color: #0a0a10;
+            font-family: var(--font-display);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 9px 20px;
+            border-radius: var(--radius-pill);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-pill:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(255, 255, 255, 0.25);
+        }
+
+        /* ===== Shared section scaffolding ===== */
+
+        section {
+            padding: var(--section-pad) 24px;
+        }
+
+        .section-inner {
+            max-width: var(--content-width);
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            margin-bottom: 20px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gradient-sunrise);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.75rem, 6vw + 1rem, 5.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.5vw + 0.5rem, 3.25rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .section-body {
+            font-size: 1.0625rem;
+            color: var(--text-mid);
+            max-width: 600px;
+        }
+
+        .gradient-text {
+            background-image: var(--gradient-sunrise-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ===== Reveal on scroll ===== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Hero ===== */
+
+        #v2-hero {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 120px;
+            padding-bottom: 40px;
+            text-align: center;
+        }
+
+        .hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            margin-bottom: 32px;
+        }
+
+        .hero-chip img {
+            width: 14px;
+            height: 14px;
+            filter: invert(1) opacity(0.8);
+        }
+
+        #v2-hero h1 { margin-bottom: 24px; }
+
+        .hero-sub {
+            font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+            color: var(--text-mid);
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+
+        .store-badges {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .store-badges img {
+            height: 52px;
+            width: auto;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .store-badges a:hover img { transform: translateY(-2px); }
+
+        .badge-caption {
+            margin-top: 18px;
+            font-size: 0.875rem;
+            color: var(--text-low);
+        }
+
+        /* ===== Trust strip (integrations marquee) ===== */
+
+        .trust-strip {
+            margin-top: clamp(56px, 8vw, 96px);
+        }
+
+        .trust-label {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-low);
+            margin-bottom: 20px;
+        }
+
+        .marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 14px;
+            width: max-content;
+            animation: marquee-scroll 44s linear infinite;
+        }
+
+        @keyframes marquee-scroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        .marquee-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border-radius: var(--radius-pill);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            white-space: nowrap;
+        }
+
+        .marquee-chip img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* ===== Device + window frames ===== */
+
+        .device-frame {
+            background: #0a0a0f;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 48px;
+            padding: 10px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            max-width: min(360px, 80vw);
+            margin: 0 auto;
+        }
+
+        .device-frame img,
+        .device-frame video {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 38px;
+            background: #0d0d14;
+        }
+
+        .mac-frame {
+            background: #0a0a0f;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            box-shadow: 0 32px 100px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            max-width: 920px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .mac-frame .titlebar {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .mac-frame .titlebar i {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .mac-frame .titlebar i:nth-child(1) { background: #ff5f57; }
+        .mac-frame .titlebar i:nth-child(2) { background: #febc2e; }
+        .mac-frame .titlebar i:nth-child(3) { background: #28c840; }
+
+        .mac-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* ===== Timeline section ===== */
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(40px, 6vw, 80px);
+            align-items: center;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .feature-chip {
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-mid);
+        }
+
+        /* ===== Card grids ===== */
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: clamp(36px, 5vw, 56px);
+        }
+
+        .v2-card {
+            position: relative;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow: hidden;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .v2-card:hover {
+            background: var(--glass-bg-hover);
+            transform: translateY(-3px);
+        }
+
+        .v2-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: var(--gradient-sunrise);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .v2-card:hover::after { opacity: 0.6; }
+
+        .v2-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+
+        .v2-card p {
+            font-size: 0.9688rem;
+            color: var(--text-mid);
+        }
+
+        .v2-card .card-img {
+            margin-top: 12px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .v2-card .card-img img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* ===== Sync section ===== */
+
+        .sync-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .sync-chip {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 26px;
+            font-family: var(--font-display);
+            font-size: 1.0625rem;
+            font-weight: 600;
+        }
+
+        .sync-chip img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* ===== Tiers ===== */
+
+        .tier-card { gap: 0; }
+
+        .tier-card .tier-name {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .tier-card .tier-tagline {
+            font-size: 0.875rem;
+            color: var(--text-low);
+            margin-bottom: 18px;
+        }
+
+        .tier-card .tier-price {
+            font-family: var(--font-display);
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .tier-card .tier-price small {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-low);
+            letter-spacing: 0;
+        }
+
+        .tier-card .tier-yearly {
+            font-size: 0.875rem;
+            color: var(--text-low);
+            margin: 6px 0 22px;
+        }
+
+        .tier-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tier-card ul li {
+            font-size: 0.9375rem;
+            color: var(--text-mid);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .tier-card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gradient-sunrise);
+        }
+
+        .tier-featured {
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .tier-featured::after { opacity: 0.45; }
+
+        .tier-flag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--gradient-sunrise);
+            color: #0a0a10;
+        }
+
+        .tiers-footnote {
+            margin-top: 24px;
+            font-size: 0.8125rem;
+            color: var(--text-low);
+            text-align: center;
+        }
+
+        /* ===== CTA ===== */
+
+        #v2-cta { text-align: center; }
+
+        #v2-cta .section-body {
+            margin: 0 auto 40px;
+        }
+
+        /* ===== Footer ===== */
+
+        footer.v2-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 48px 24px 64px;
+        }
+
+        .footer-inner {
+            max-width: var(--content-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-inner img {
+            height: 22px;
+            width: auto;
+            display: block;
+            opacity: 0.85;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            font-size: 0.875rem;
+            color: var(--text-mid);
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover { color: var(--text-hi); }
+
+        .footer-copy {
+            font-size: 0.8125rem;
+            color: var(--text-low);
+        }
+
+        /* ===== Responsive ===== */
+
+        @media (max-width: 1024px) {
+            .split { grid-template-columns: 1fr; }
+            .split .split-media { order: -1; }
+        }
+
+        @media (max-width: 768px) {
+            header.v2-header { height: 56px; }
+            nav.header-nav a.nav-link { display: none; }
+            #constellation-bg { filter: blur(60px); }
+            section { padding-left: 20px; padding-right: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .store-badges { flex-direction: column; }
+        }
+
+        /* ===== Reduced motion ===== */
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+            .marquee { mask-image: none; -webkit-mask-image: none; }
+            .v2-card, .btn-pill, .store-badges img { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="constellation-bg" aria-hidden="true"></canvas>
+    <div class="v2-veil" aria-hidden="true"></div>
+
+    <header class="v2-header">
+        <div class="header-inner">
+            <a class="brand-lockup" href="/v2/" aria-label="AllTime home">
+                <img src="/v2/assets/img/icon-160.webp" alt="" width="32" height="32">
+                <span>AllTime</span>
+            </a>
+            <nav class="header-nav" aria-label="Primary">
+                <a class="nav-link" href="#v2-timeline">Timeline</a>
+                <a class="nav-link" href="#v2-health">Health</a>
+                <a class="nav-link" href="#v2-ai">AI</a>
+                <a class="nav-link" href="#v2-mac">Mac</a>
+                <a class="btn-pill" href="https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102">Download</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== Hero ===== -->
+        <section id="v2-hero">
+            <div class="section-inner">
+                <div class="hero-chip glass">
+                    <img src="/logos/apple.svg" alt="" width="14" height="14">
+                    Available on iPhone and Mac
+                </div>
+                <h1>Your <span class="gradient-text">health</span>,<br>on your calendar.</h1>
+                <p class="hero-sub">AllTime is a health-forward super calendar. Workouts, goals, and nutrition live on a timeline built around your day, from Rise to Rest.</p>
+                <div class="store-badges">
+                    <a href="https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102">
+                        <img src="/assets/app-store/app-store-badge-white.svg" alt="Download on the App Store" width="156" height="52">
+                    </a>
+                    <a href="https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102">
+                        <img src="/assets/app-store/mac-app-store-badge-white.svg" alt="Download on the Mac App Store" width="195" height="52">
+                    </a>
+                </div>
+                <p class="badge-caption">One subscription covers iPhone and Mac.</p>
+
+                <div class="trust-strip">
+                    <p class="trust-label">Works with the tools you already use</p>
+                    <div class="marquee">
+                        <div class="marquee-track">
+                            <div class="marquee-chip glass"><img src="/logos/apple-calendar.png" alt="" loading="lazy" width="22" height="22">Apple Calendar</div>
+                            <div class="marquee-chip glass"><img src="/logos/google-calendar.svg" alt="" loading="lazy" width="22" height="22">Google Calendar</div>
+                            <div class="marquee-chip glass"><img src="/logos/outlook.png" alt="" loading="lazy" width="22" height="22">Outlook</div>
+                            <div class="marquee-chip glass"><img src="/logos/apple-health.png" alt="" loading="lazy" width="22" height="22">Apple Health</div>
+                            <div class="marquee-chip glass"><img src="/logos/apple-watch.png" alt="" loading="lazy" width="22" height="22">Apple Watch</div>
+                            <div class="marquee-chip glass"><img src="/logos/garmin.png" alt="" loading="lazy" width="22" height="22">Garmin</div>
+                            <div class="marquee-chip glass"><img src="/logos/fitbit.png" alt="" loading="lazy" width="22" height="22">Fitbit</div>
+                            <div class="marquee-chip glass"><img src="/logos/google-gemini.png" alt="" loading="lazy" width="22" height="22">Gemini</div>
+                            <div class="marquee-chip glass"><img src="/usda-logo.svg" alt="" loading="lazy" width="22" height="22">USDA</div>
+                            <div class="marquee-chip glass" aria-hidden="true"><img src="/logos/apple-calendar.png" alt="" loading="lazy" width="22" height="22">Apple Calendar</div>
+                            <div class="marquee-chip glass" aria-hidden="true"><img src="/logos/google-calendar.svg" alt="" loading="lazy" width="22" height="22">Google Calendar</div>
+                            <div class="marquee-chip glass" aria-hidden="true"><img src="/logos/outlook.png" alt="" loading="lazy" width="22" height="22">Outlook</div>
+                            <div class="marquee-chip glass" aria-hidden="true"><img src="/logos/apple-health.png" alt="" loading="lazy" width="22" height="22">Apple Health</div>
+                            <div class="marquee-chip glass" aria-hidden="true"><img src="/logos/apple-watch.png" alt="" loading="lazy" width="22" height="22">Apple Watch</div>
+                            <div class="marquee-chip glass" aria-hidden="true"><img src="/logos/garmin.png" alt="" loading="lazy" width="22" height="22">Garmin</div>
+                            <div class="marquee-chip glass" aria-hidden="true"><img src="/logos/fitbit.png" alt="" loading="lazy" width="22" height="22">Fitbit</div>
+                            <div class="marquee-chip glass" aria-hidden="true"><img src="/logos/google-gemini.png" alt="" loading="lazy" width="22" height="22">Gemini</div>
+                            <div class="marquee-chip glass" aria-hidden="true"><img src="/usda-logo.svg" alt="" loading="lazy" width="22" height="22">USDA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Timeline (the moat) ===== -->
+        <section id="v2-timeline">
+            <div class="section-inner split">
+                <div class="reveal">
+                    <p class="section-label">The Timeline</p>
+                    <h2>Built around your body, not the clock.</h2>
+                    <p class="section-body">Most calendars run midnight to midnight. AllTime anchors your day to when you rise and when you rest, so your schedule follows your energy. The timeline stays locked to your waking hours and expands as your day does.</p>
+                    <div class="chip-row">
+                        <span class="feature-chip glass">Rise to Rest</span>
+                        <span class="feature-chip glass">Dynamic Scroll-Lock</span>
+                        <span class="feature-chip glass">Day, Week, Month, Year</span>
+                    </div>
+                </div>
+                <div class="split-media reveal">
+                    <div class="device-frame">
+                        <video class="lazy-video" data-src="/videos/2_Timeline.mp4" data-poster="/v2/assets/posters/timeline.jpg" muted loop playsinline preload="none" width="1320" height="2868" aria-label="AllTime timeline scrolling through a day from Rise to Rest"></video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Health ===== -->
+        <section id="v2-health">
+            <div class="section-inner">
+                <div class="reveal">
+                    <p class="section-label">Health</p>
+                    <h2>Workouts, goals, and nutrition.<br>Right on your schedule.</h2>
+                    <p class="section-body">Health apps ignore your day. Calendars ignore your body. AllTime draws both on one timeline.</p>
+                </div>
+                <div class="card-grid">
+                    <div class="v2-card glass reveal">
+                        <h3>Workouts show up automatically</h3>
+                        <p>Apple Watch and Garmin sync in the background. 45+ workout types with streaks, calories, distance, and heart rate, right on your timeline.</p>
+                        <div class="card-img">
+                            <picture>
+                                <source srcset="/v2/assets/img/mock-workouts.webp" type="image/webp">
+                                <img src="/screenshots/mockups/07-Workouts.png" alt="Workout stats on the AllTime timeline" loading="lazy" decoding="async" width="720" height="1280">
+                            </picture>
+                        </div>
+                    </div>
+                    <div class="v2-card glass reveal">
+                        <h3>Snap a meal. Get the macros.</h3>
+                        <p>Photo or text, AllTime returns macros, micros, and a nutrition grade. Powered by Gemini and USDA data.</p>
+                        <div class="card-img">
+                            <picture>
+                                <source srcset="/v2/assets/img/nutrition-stats.webp" type="image/webp">
+                                <img src="/screenshots/8_Nutrition%20Stats.png" alt="Nutrition stats in AllTime" loading="lazy" decoding="async" width="720" height="1564">
+                            </picture>
+                        </div>
+                    </div>
+                    <div class="v2-card glass reveal">
+                        <h3>Build streaks. Break habits.</h3>
+                        <p>Daily to yearly goals with sub-goals and streaks. Avoidance Goals track what you choose not to do, and your streak grows every clean day.</p>
+                    </div>
+                    <div class="v2-card glass reveal">
+                        <h3>Cycle insights, built in</h3>
+                        <p>Phase indicators right on your day view, so you can plan with your body, not against it.</p>
+                        <div class="card-img">
+                            <picture>
+                                <source srcset="/v2/assets/img/mock-cycle.webp" type="image/webp">
+                                <img src="/screenshots/mockups/04-CycleTracker.png" alt="Cycle tracking in AllTime" loading="lazy" decoding="async" width="720" height="1280">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Calendar sync ===== -->
+        <section id="v2-sync">
+            <div class="section-inner split">
+                <div class="reveal">
+                    <p class="section-label">Calendar</p>
+                    <h2>Every calendar, finally in one place.</h2>
+                    <p class="section-body">Apple, Google, and Outlook sync is built in. Quick events, routines, and a focus timer make AllTime your day's home base.</p>
+                    <div class="sync-chips">
+                        <div class="sync-chip glass"><img src="/logos/apple-calendar.png" alt="" loading="lazy" width="30" height="30">Apple</div>
+                        <div class="sync-chip glass"><img src="/logos/google-calendar.svg" alt="" loading="lazy" width="30" height="30">Google</div>
+                        <div class="sync-chip glass"><img src="/logos/outlook.png" alt="" loading="lazy" width="30" height="30">Outlook</div>
+                    </div>
+                </div>
+                <div class="split-media reveal">
+                    <div class="device-frame">
+                        <picture>
+                            <source srcset="/v2/assets/img/week-view.webp" type="image/webp">
+                            <img src="/screenshots/2_Week%20View.png" alt="AllTime week view with synced calendars" loading="lazy" decoding="async" width="720" height="1564">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== AI ===== -->
+        <section id="v2-ai">
+            <div class="section-inner">
+                <div class="reveal">
+                    <p class="section-label">AI</p>
+                    <h2>AI that does the busywork,<br>not the buzzword.</h2>
+                    <p class="section-body">Everything here is shipped and real. Nothing on a roadmap.</p>
+                </div>
+                <div class="card-grid">
+                    <div class="v2-card glass reveal">
+                        <h3>Ask for a plan. Watch it land on your calendar.</h3>
+                        <p>The AI chat assistant moves events, finds free time, and creates goals and routines, all in one conversation.</p>
+                        <div class="card-img">
+                            <picture>
+                                <source srcset="/v2/assets/img/mock-aichat.webp" type="image/webp">
+                                <img src="/screenshots/mockups/03-AIChat.png" alt="AllTime AI chat assistant" loading="lazy" decoding="async" width="720" height="1280">
+                            </picture>
+                        </div>
+                    </div>
+                    <div class="v2-card glass reveal">
+                        <h3>Rise and Rest briefings</h3>
+                        <p>Start and end your day with a personal briefing. Weather, schedule, goals, and wins, ready when you are.</p>
+                        <div class="card-img">
+                            <picture>
+                                <source srcset="/v2/assets/img/mock-briefing.webp" type="image/webp">
+                                <img src="/screenshots/mockups/02-DailyBriefing.png" alt="AllTime daily briefing" loading="lazy" decoding="async" width="720" height="1280">
+                            </picture>
+                        </div>
+                    </div>
+                    <div class="v2-card glass reveal">
+                        <h3>Coaches that know your patterns</h3>
+                        <p>An AI workout coach and nutrition coach generate insights from your real data, not templates.</p>
+                    </div>
+                    <div class="v2-card glass reveal">
+                        <h3>Smart suggestions</h3>
+                        <p>Gaps in your schedule become suggestions in service of your goals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== macOS ===== -->
+        <section id="v2-mac">
+            <div class="section-inner" style="text-align: center;">
+                <div class="reveal">
+                    <p class="section-label" style="justify-content: center; display: flex;">Mac</p>
+                    <h2>Beautiful on the Mac, too.</h2>
+                    <p class="section-body" style="margin: 0 auto 48px;">One purchase covers iPhone and Mac. Native keyboard shortcuts, fluid scrolling, and the same Rise to Rest timeline on the big screen.</p>
+                </div>
+                <div class="mac-frame reveal">
+                    <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <picture>
+                        <source srcset="/v2/assets/img/mac-hero.webp" type="image/webp">
+                        <img src="/screenshots/macos/1_Time-Reimagined.png" alt="AllTime for Mac" loading="lazy" decoding="async" width="1440" height="900">
+                    </picture>
+                </div>
+                <div class="store-badges reveal" style="margin-top: 40px;">
+                    <a href="https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102">
+                        <img src="/assets/app-store/mac-app-store-badge-white.svg" alt="Download on the Mac App Store" width="195" height="52">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Tiers ===== -->
+        <section id="v2-tiers">
+            <div class="section-inner">
+                <div class="reveal" style="text-align: center;">
+                    <h2>One plan. Everything included.</h2>
+                    <p class="section-body" style="margin: 0 auto;">Every feature in AllTime comes with Premium: the full timeline, calendar sync, the AI assistant and briefings, nutrition capture, workout tracking, wearables, analytics, routines, and widgets. Just pick how you pay.</p>
+                </div>
+                <div class="card-grid">
+                    <div class="v2-card tier-card glass reveal">
+                        <p class="tier-name">Monthly</p>
+                        <p class="tier-tagline">Month to month</p>
+                        <p class="tier-price">$14.99 <small>/ month</small></p>
+                        <p class="tier-yearly">Cancel anytime</p>
+                        <ul>
+                            <li>Every feature included</li>
+                            <li>Renews monthly</li>
+                        </ul>
+                    </div>
+                    <div class="v2-card tier-card tier-featured glass reveal">
+                        <span class="tier-flag">Best value</span>
+                        <p class="tier-name">Annual</p>
+                        <p class="tier-tagline">Most popular</p>
+                        <p class="tier-price">$99.99 <small>/ year</small></p>
+                        <p class="tier-yearly">Works out to $8.33 a month</p>
+                        <ul>
+                            <li>Every feature included</li>
+                            <li>Renews yearly</li>
+                        </ul>
+                    </div>
+                    <div class="v2-card tier-card glass reveal">
+                        <p class="tier-name">Family</p>
+                        <p class="tier-tagline">For the whole household</p>
+                        <p class="tier-price">$149.99 <small>/ year</small></p>
+                        <p class="tier-yearly">Through Apple Family Sharing</p>
+                        <ul>
+                            <li>Every feature included</li>
+                            <li>One subscription, shared</li>
+                        </ul>
+                    </div>
+                    <div class="v2-card tier-card glass reveal">
+                        <p class="tier-name">Lifetime</p>
+                        <p class="tier-tagline">Pay once</p>
+                        <p class="tier-price">$349 <small>one time</small></p>
+                        <p class="tier-yearly">No subscription</p>
+                        <ul>
+                            <li>Every feature included</li>
+                            <li>Yours for good</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="tiers-footnote">Pricing in USD. Subscriptions renew automatically and can be cancelled anytime in the App Store.</p>
+            </div>
+        </section>
+
+        <!-- ===== Final CTA ===== -->
+        <section id="v2-cta">
+            <div class="section-inner reveal">
+                <h2>Start your day at Rise.</h2>
+                <p class="section-body">Download AllTime on iPhone and Mac. Your calendar and your health, one timeline.</p>
+                <div class="store-badges">
+                    <a href="https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102">
+                        <img src="/assets/app-store/app-store-badge-white.svg" alt="Download on the App Store" width="156" height="52">
+                    </a>
+                    <a href="https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102">
+                        <img src="/assets/app-store/mac-app-store-badge-white.svg" alt="Download on the Mac App Store" width="195" height="52">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="v2-footer">
+        <div class="footer-inner">
+            <img src="/assets/brand/AllTime-Wordmark-White.png" alt="AllTime" loading="lazy" height="22">
+            <nav class="footer-links" aria-label="Footer">
+                <a href="/faq.html">FAQ</a>
+                <a href="/press/">Press</a>
+                <a href="/privacy/">Privacy</a>
+                <a href="/terms/">Terms</a>
+                <a href="/support/">Support</a>
+            </nav>
+            <p class="footer-copy">&copy; 2026 AllTime. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Orbs config: section ids -> palettes tuned for the dark veil.
+        // Page reads top to bottom as a day: dawn, sunrise, daylight,
+        // calendar blue, violet evening, full spectrum, warm sunset.
+        window.ALLTIME_ORBS = {
+            composite: 'screen',
+            sections: [
+                { sel: '#v2-hero',     palette: 'dawn' },
+                { sel: '#v2-timeline', palette: 'sunrise' },
+                { sel: '#v2-health',   palette: 'vitality' },
+                { sel: '#v2-sync',     palette: 'calendarBlue' },
+                { sel: '#v2-ai',       palette: 'aiViolet' },
+                { sel: '#v2-mac',      palette: 'spectrum' },
+                { sel: '#v2-tiers',    palette: 'calendarBlue' },
+                { sel: '#v2-cta',      palette: 'sunset' },
+            ],
+            palettes: {
+                dawn: [
+                    [28, 117, 188, 0.85], [88, 86, 214, 0.70], [236, 0, 140, 0.60],
+                    [120, 60, 200, 0.65], [0, 122, 255, 0.60], [175, 82, 222, 0.60],
+                ],
+                sunrise: [
+                    [236, 0, 140, 0.70], [120, 60, 200, 0.65], [28, 117, 188, 0.70],
+                    [242, 101, 34, 0.50], [175, 82, 222, 0.60], [88, 86, 214, 0.60],
+                ],
+                vitality: [
+                    [52, 199, 89, 0.70], [28, 117, 188, 0.65], [129, 199, 132, 0.55],
+                    [0, 122, 255, 0.55], [48, 209, 88, 0.55], [52, 199, 89, 0.50],
+                ],
+                calendarBlue: [
+                    [0, 122, 255, 0.70], [28, 117, 188, 0.65], [88, 86, 214, 0.55],
+                    [90, 160, 220, 0.50], [0, 90, 170, 0.60], [50, 140, 210, 0.55],
+                ],
+                aiViolet: [
+                    [175, 82, 222, 0.70], [236, 0, 140, 0.65], [120, 60, 200, 0.60],
+                    [88, 86, 214, 0.55], [236, 0, 140, 0.50], [175, 82, 222, 0.55],
+                ],
+                spectrum: [
+                    [28, 117, 188, 0.75], [236, 0, 140, 0.65], [242, 101, 34, 0.60],
+                    [249, 237, 50, 0.45], [175, 82, 222, 0.60], [28, 117, 188, 0.60],
+                ],
+                sunset: [
+                    [242, 101, 34, 0.75], [236, 0, 140, 0.65], [249, 237, 50, 0.50],
+                    [255, 149, 0, 0.60], [242, 101, 34, 0.55], [236, 0, 140, 0.50],
+                ],
+            },
+        };
+    </script>
+    <script defer src="/v2/assets/orbs.js"></script>
+
+    <script>
+        (function() {
+            var reducedMotion = window.matchMedia
+                && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Header background deepens after scrolling past the top
+            var header = document.querySelector('header.v2-header');
+            var onScroll = function() {
+                header.classList.toggle('scrolled', window.scrollY > 24);
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            // Reveal-on-scroll
+            var revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window && !reducedMotion) {
+                var revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-view');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+                revealEls.forEach(function(el) { revealObserver.observe(el); });
+            } else {
+                revealEls.forEach(function(el) { el.classList.add('in-view'); });
+            }
+
+            // Lazy videos: attach poster and source on approach, play in view,
+            // pause out of view. Under reduced motion the poster shows, no autoplay.
+            var videos = document.querySelectorAll('video.lazy-video');
+            if ('IntersectionObserver' in window) {
+                var videoObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        var video = entry.target;
+                        if (entry.isIntersecting) {
+                            if (!video.src && video.dataset.src) {
+                                video.poster = video.dataset.poster || '';
+                                video.src = video.dataset.src;
+                                video.load();
+                            }
+                            if (!reducedMotion) {
+                                video.play().catch(function() {});
+                            }
+                        } else if (video.src) {
+                            video.pause();
+                        }
+                    });
+                }, { rootMargin: '200px 0px', threshold: 0.01 });
+                videos.forEach(function(v) { videoObserver.observe(v); });
+            } else {
+                videos.forEach(function(video) {
+                    video.poster = video.dataset.poster || '';
+                    video.src = video.dataset.src || '';
+                });
+            }
+        })();
+    </script>
+
+</body>
+</html>
