@@ -1,22 +1,47 @@
 # AllTime
 
-> AllTime is a health-forward super calendar for iPhone and Mac. Workouts, goals, and nutrition live on one timeline with your events, synced with Apple, Google, and Outlook calendars, and built around your day from Rise to Rest.
+> AllTime is a health-forward super calendar for iPhone and Mac. Workouts, meals, goals and habits live on one timeline with your events, synced with Apple, Google and Outlook calendars, and built around your day from Rise (when you wake) to Rest (when you sleep).
 
 ## Key facts
 
-- Platforms: iOS (iPhone) and macOS. One purchase covers both.
-- The timeline runs from Rise (when you wake) to Rest (when you sleep) instead of midnight to midnight, with Day, Week, Month, and Year views.
-- Calendar sync: Apple Calendar, Google Calendar, and Microsoft Outlook, two-way.
-- Health: Apple Watch and Garmin workout sync with 45+ workout types, Apple Health integration, nutrition tracking with photo analysis backed by Gemini and USDA data, cycle tracking, and goal streaks including avoidance goals (tracking what you choose not to do).
-- AI features, all shipped: an AI chat assistant that creates and reschedules events, finds free time, and builds goals and routines; Rise and Rest daily briefings; an AI nutrition coach; an AI workout coach; smart schedule suggestions.
-- Pricing (USD): AllTime Premium at $14.99 per month or $99.99 per year; Premium Family at $149.99 per year through Apple Family Sharing; Premium Lifetime at $349 one time.
+- Platforms: iPhone, Mac and Apple Watch. One subscription covers every device. No Android or web app.
+- Timeline: runs from Rise to Rest instead of midnight to midnight, with Day, Week, Month and Year views and a Checklist view.
+- Calendar sync: Apple Calendar (iCloud), Google Calendar (multiple accounts) and Microsoft Outlook, two-way.
+- Workouts: Apple Watch and Garmin workout sync with 45+ workout types, routes and stats, shown on your calendar next to your events.
+- Nutrition: a Nutrition tab with daily and weekly progress. Log meals by photo, by scanning a nutrition label, or by describing them. Foods and portions are identified on device; calories, protein, carbs and fat come from USDA nutrition data.
+- Goals and habits: streaks and heat maps, including avoidance goals (tracking what you choose not to do), plus routines and a Focus timer.
+- Health: Apple Health integration, sleep and cycle tracking.
+- AI: runs on device with Apple Intelligence (no cloud AI service). An assistant that creates and reschedules events, finds free time and builds goals and routines; Rise and Rest daily briefings; nutrition and workout coaching; smart schedule suggestions. Requires a device that supports Apple Intelligence.
+- Pricing (USD): AllTime Premium is $0.99 per month or $9.99 per year with a 7-day free trial on the annual plan. Premium Family is $19.99 per year through Apple Family Sharing. Premium Lifetime is $29.99 one time.
 - App Store: https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102
+
+## Who it is for
+
+People who want their schedule and their health in one place: planning workouts, meals and goals around work and family, on iPhone and Mac. It is not a team project-management tool.
 
 ## Pages
 
 - [Home](https://usealltimeapp.com/): product overview
-- [FAQ](https://usealltimeapp.com/faq.html): setup help, feature explanations, known limitations, how-to guides
+- [Blog](https://usealltimeapp.com/blog/): guides and honest app comparisons
+- [FAQ](https://usealltimeapp.com/faq): setup help, feature explanations, known limitations, how-to guides
 - [Press kit](https://usealltimeapp.com/press/): brand assets, screenshots, founder bio
 - [Support](https://usealltimeapp.com/support/): contact and help
 - [Privacy](https://usealltimeapp.com/privacy/): privacy policy
 - [Terms](https://usealltimeapp.com/terms/): terms of service
+
+<!-- BLOG START -->
+## Blog
+
+- [Best Calendar Apps That Track Your Workouts (2026)](https://usealltimeapp.com/blog/best-calendar-apps-that-track-workouts/): Which calendar and planner apps show your workouts next to your meetings? We compare AllTime, Garmin Connect, TrainingPeaks, Strava and the do-it-yourself route.
+- [Best Planner Apps With Built-In Nutrition Tracking (2026)](https://usealltimeapp.com/blog/best-planner-apps-with-nutrition-tracking/): Want your meals and your schedule in one app? We compare AllTime, MyFitnessPal, Cronometer and Lose It! for people who plan their day and track what they eat.
+- [How to Plan Your Week Around Workouts, Meals and Work](https://usealltimeapp.com/blog/plan-your-week-around-workouts-meals-and-work/): A simple weekly planning routine that fits training, meals and sleep around a full work schedule, with a template you can copy into any calendar.
+- [How to Track Goals and Habits Inside Your Calendar (Including Avoidance Goals)](https://usealltimeapp.com/blog/track-goals-and-habits-in-your-calendar/): Why habits stick better when they live on your calendar, how to set up do and don't goals, and the apps that track streaks next to your schedule.
+- [Best Daily Planner Apps for iPhone and Mac in 2026](https://usealltimeapp.com/blog/best-daily-planner-apps-iphone-mac/): The best daily planner apps that work on both iPhone and Mac, compared by what kind of planner you are: calendar-first, task-first, visual or health-focused.
+- [Best Calendar Apps for Mac in 2026](https://usealltimeapp.com/blog/best-calendar-apps-for-mac/): The best calendar apps for Mac compared: Fantastical, BusyCal, Notion Calendar, Apple Calendar and AllTime, with prices and who each one suits.
+- [Rise to Rest: Why Your Day Should Start When You Wake, Not at Midnight](https://usealltimeapp.com/blog/rise-to-rest-planning/): Calendars split days at midnight, but your life does not. Rise to Rest planning treats your day as wake to sleep, which fixes late nights, early workouts and honest daily reviews.
+- [Best Fantastical Alternatives in 2026](https://usealltimeapp.com/blog/fantastical-alternatives/): Looking for a Fantastical alternative? We compare BusyCal, AllTime, Notion Calendar, Apple Calendar and Calendars by Readdle by price, features and who each suits.
+- [Best Structured App Alternatives in 2026](https://usealltimeapp.com/blog/structured-alternatives/): Like Structured's visual timeline but want something different? Compare AllTime, Tiimo, TickTick, Sunsama and Apple Calendar by features, platforms and price.
+- [Best Sunsama and Motion Alternatives for Individuals (2026)](https://usealltimeapp.com/blog/sunsama-motion-alternatives/): Sunsama and Motion cost $200 to $350 or more a year. These alternatives cover daily planning and scheduling for individuals at a fraction of the price.
+- [AllTime vs Fantastical: Which Calendar Fits You?](https://usealltimeapp.com/blog/alltime-vs-fantastical/): A head-to-head comparison of AllTime and Fantastical: calendar features, health and fitness, AI, platforms and price, and who should pick which.
+- [Best Productivity Planning Software in 2026, by Use Case](https://usealltimeapp.com/blog/best-productivity-planning-software/): The best productivity and planning apps of 2026, grouped by what you need: tasks, AI scheduling, daily planning, calendars, all-in-one workspaces and health-focused planning.
+<!-- BLOG END -->

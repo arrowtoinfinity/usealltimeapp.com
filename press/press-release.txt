@@ -6,7 +6,7 @@ Key points to include:
 - Launch date: Tuesday, May 5, 2026
 - AllTime is the AI calendar that integrates Apple Health (cycle, sleep, workouts)
 - Available on iPhone, Apple Watch, and Mac
-- Pricing: Free / Pro $9.99/mo / Premium $14.99/mo
+- Pricing: AllTime Premium $0.99/mo or $9.99/yr (7-day free trial), Family $19.99/yr, Lifetime $29.99
 - AllTime Pro is cheaper than Calendly Premium ($12/mo)
 - AllTime Premium replaces Cal AI + Flo + Strava + a calendar app for one subscription
 - Founded and built by Daniel Carrera, solo, bootstrapped, in 6 months
