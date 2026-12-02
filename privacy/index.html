@@ -504,7 +504,7 @@
         <div class="policy-header">
             <h1>Privacy Policy</h1>
             <p class="subtitle">AllTime: AI Daily Planner — Calendar, Habits, Health Goals</p>
-            <p class="meta">Effective Date: December 20, 2024 | Last Updated: May 6, 2026 | Version 1.2</p>
+            <p class="meta">Effective Date: December 20, 2024 | Last Updated: December 1, 2026 | Version 1.3</p>
         </div>
 
         <div class="toc">
@@ -559,7 +559,7 @@
                 </div>
                 <div class="qa-item">
                     <strong>Do we share your personal information with third parties?</strong>
-                    Yes, but only with service providers who help us operate the App (such as cloud hosting and AI processing providers), and only when you provide consent, or when required by law. When you enable AI features, some of your data is sent to Google's Gemini AI service via our secure servers for processing. We do not share your data with third parties for their own marketing purposes.
+                    Yes, but only with service providers who help us operate the App (such as cloud hosting and AI processing providers), and only when you provide consent, or when required by law. AllTime's AI runs on your device with Apple Intelligence; the limited exceptions are described in Section 7. We do not share your data with third parties for their own marketing purposes.
                 </div>
                 <div class="qa-item">
                     <strong>Do we share your personal information for targeted advertising?</strong>
@@ -571,7 +571,7 @@
                 </div>
                 <div class="qa-item">
                     <strong>Do we use AI to process your data?</strong>
-                    Yes. When you enable AI features and grant consent, we send some of your data to <strong>Google's Gemini AI</strong> service via our secure servers (hosted by Supabase) to provide personalized planning recommendations, food nutrition analysis, workout and nutrition coaching, daily briefings, and smart suggestions. The specific data sent includes calendar event titles and times, health and workout data, food photos, and conversation history. Your personal data is not used to train AI models. You must explicitly consent before any data is sent to AI services, and you can revoke consent at any time in Settings.
+                    Yes, and in current versions of AllTime it runs <strong>on your device</strong> with Apple Intelligence. Your calendar, health data, goals and conversations with the AI assistant are processed on your iPhone or Mac and are not sent to AllTime or to any AI provider. The one exception is described in Section 7: food names and portions are sent to our servers to look up nutrient values in the USDA database. AllTime no longer uses any cloud AI service. Your personal data is not used to train AI models.
                 </div>
                 <div class="qa-item">
                     <strong>Do we provide additional privacy protections for minors?</strong>
@@ -732,7 +732,7 @@
             <p>When you use our habit tracking and goal management features, we collect habit names, frequencies, completion records, streak counts, goal definitions, and progress data.</p>
 
             <h4>3.1.5 Food Photos</h4>
-            <p>When you use the AI nutrition analysis feature, we collect photos of food that you capture using the in-app camera. These photos are sent to Google's Gemini AI service via our secure servers for nutritional analysis. Photos are compressed, stripped of metadata, and are not stored beyond what is needed to generate the analysis response.</p>
+            <p>When you log a meal by photo, the photo is analyzed on your device with Apple Intelligence to identify the foods and portions, and nutrition labels are read on your device. The photo itself is not uploaded. Only the identified food names and estimated portions are sent to our servers to look up nutrient values (see Section 7).</p>
 
             <h4>3.1.6 Health and Wellness Data (Sensitive Personal Information)</h4>
             <p>With your explicit consent, we collect sensitive health-related information including:</p>
@@ -786,7 +786,7 @@
             <p>Account management, core features, notifications and reminders, data synchronization, and customer support.</p>
 
             <h3>4.2 To Provide AI-Powered Features</h3>
-            <p>When you consent to AI data sharing, we use your data to power the following AI features:</p>
+            <p>We use your data to power the following AI features, which run on your device with Apple Intelligence:</p>
             <ul>
                 <li><strong>AI Chat Assistant:</strong> Uses your calendar events, goals, health data, and conversation history to provide personalized planning advice</li>
                 <li><strong>Food Nutrition Analysis:</strong> Uses photos you capture to identify foods and estimate nutritional content</li>
@@ -795,7 +795,7 @@
                 <li><strong>Smart Suggestions:</strong> Uses your event patterns, active goals, and schedule gaps to suggest events</li>
                 <li><strong>Event Subtask Generation:</strong> Uses event titles and details to suggest sub-tasks</li>
             </ul>
-            <p>All AI processing is performed by Google's Gemini AI service via our secure servers hosted by Supabase. See Section 7 for full details.</p>
+            <p>These features run on your device. The only AI-related data that leaves your device is described in Section 7.</p>
 
             <h3>4.3 To Personalize Your Experience</h3>
             <p>Recommending features, customizing the interface, and adapting to your preferences.</p>
@@ -813,7 +813,7 @@
             <p>We share your information only in the following circumstances:</p>
             <ul>
                 <li><strong>Service Providers:</strong> With vendors who help us operate the Services (hosting, analytics, payment processing)</li>
-                <li><strong>AI Processing Providers:</strong> When you enable AI features and grant consent, your data is sent to <strong>Google's Gemini AI</strong> service via our secure servers (hosted by <strong>Supabase</strong>) for processing. The data sent may include calendar event titles and times, health and workout metrics, food photos, and conversation history. Google processes this data solely to generate responses and does not use it to train AI models. See Section 7 for full details on what data is sent and how it is protected.</li>
+                <li><strong>Nutrition Lookup:</strong> Food names and estimated portions are sent to our servers (hosted by <strong>Supabase</strong>) to look up nutrient values from the USDA FoodData Central database. No photos or other health data are included. See Section 7.</li>
                 <li><strong>Subscription &amp; Attribution Providers:</strong> Subscription state is shared with <strong>RevenueCat</strong>. If — and only if — you grant Apple's App Tracking Transparency (ATT) permission, your IDFA and subscription events are forwarded from RevenueCat to <strong>Meta (Facebook)</strong> via the Conversions API for ad-campaign attribution. See Section 8.</li>
                 <li><strong>Crash Reporting:</strong> Anonymized crash reports and diagnostics are sent to <strong>Sentry</strong>.</li>
                 <li><strong>With Your Consent:</strong> When you explicitly authorize sharing</li>
@@ -826,64 +826,31 @@
             <p>Under various privacy laws, we collect the following categories: Identifiers, personal information, protected characteristics, commercial information, internet activity, geolocation data, sensory data, professional information, education information, and inferences.</p>
 
             <h2 id="ai">7. Artificial Intelligence and Machine Learning</h2>
-            <p>AllTime uses artificial intelligence to provide personalized planning, coaching, and nutrition features. This section describes in detail what data is sent, to whom, and how we protect it.</p>
+            <p>AllTime uses artificial intelligence for planning, coaching, nutrition and briefing features. This section describes where that processing happens and exactly what data, if any, leaves your device.</p>
 
-            <h3>7.1 AI Service Provider</h3>
-            <p>AI features are powered by <strong>Google's Gemini AI</strong> service. Your data is sent from the AllTime app to our secure backend servers hosted by <strong>Supabase</strong>, which then forwards it to Google's Gemini API for processing. Google processes this data solely to generate responses to your requests and does not use it to train or improve their AI models.</p>
+            <h3>7.1 On-Device AI with Apple Intelligence</h3>
+            <p>In current versions of AllTime, AI features run <strong>on your device</strong> using Apple Intelligence (Apple's on-device foundation models). This includes the AI chat assistant, Rise and Rest daily briefings, workout and nutrition coaching, smart suggestions, event subtask generation, smart notifications, and meal photo and meal description analysis. The data these features use, such as calendar events, health and workout data, goals, nutrition logs and conversation history, is processed on your iPhone or Mac and is <strong>not sent to AllTime or to any AI provider</strong>. AI features require a device that supports Apple Intelligence.</p>
+
+            <h3>7.2 Data That Leaves Your Device</h3>
             <ul>
-                <li><strong>Provider:</strong> Google LLC (Gemini AI)</li>
-                <li><strong>Infrastructure:</strong> Supabase Edge Functions (secure intermediary)</li>
-                <li><strong>Google's Privacy Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></li>
-                <li><strong>Google's AI Terms:</strong> <a href="https://ai.google.dev/gemini-api/terms" target="_blank">ai.google.dev/gemini-api/terms</a></li>
+                <li><strong>Nutrition lookup:</strong> After your device identifies the foods in a meal, the food names and estimated portions are sent over an encrypted connection to our servers (hosted by Supabase) to look up calories and nutrients in the USDA FoodData Central database. No photos and no other health data are included. Nutrition labels are read entirely on your device.</li>
+                <li><strong>Earlier app versions:</strong> Versions of AllTime before 1.1.3 sent data for AI features (calendar event details, health and workout metrics, nutrition data, food photos and recent chat messages) to Google's Gemini AI through our servers, with your consent. That service has been shut down: AllTime no longer sends any data to Google Gemini or any other cloud AI provider, from any app version.</li>
             </ul>
 
-            <h3>7.2 Data Sent to AI Services</h3>
-            <p>When you use AI features, the following categories of data may be sent to Google's Gemini AI for processing:</p>
+<h3>7.3 Consent and Control</h3>
             <ul>
-                <li><strong>Calendar Data:</strong> Event titles, start and end times, locations, descriptions, and calendar names</li>
-                <li><strong>Health and Fitness Data:</strong> Recent workouts (type, duration, calories), workout streaks, average sleep hours, resting heart rate, stress level, and menstrual cycle phase (if cycle tracking is enabled)</li>
-                <li><strong>Nutrition Data:</strong> Calorie intake, nutritional targets, and meal event details</li>
-                <li><strong>Food Photos:</strong> Images captured using the in-app camera for nutrition analysis (compressed and stripped of metadata before transmission)</li>
-                <li><strong>Conversation History:</strong> Your recent chat messages with the AI assistant (up to 8 prior messages for context)</li>
-                <li><strong>Goals Data:</strong> Active goal names, progress, and targets</li>
-                <li><strong>Weather Data:</strong> Current weather forecast for daily briefing generation</li>
-                <li><strong>Device Context:</strong> Platform (iOS/macOS), current date and time, and time zone</li>
-            </ul>
-
-            <h3>7.3 Consent and Control</h3>
-            <p>We require your <strong>explicit consent</strong> before any personal data is sent to AI services:</p>
-            <ul>
-                <li>A consent sheet is presented the first time you attempt to use any AI feature, clearly disclosing what data will be sent and to whom</li>
-                <li>No data is transmitted to AI services until you tap "Allow"</li>
-                <li>You can <strong>revoke consent at any time</strong> from Settings &gt; Privacy &gt; AI Data Sharing</li>
-                <li>When consent is revoked, all AI features immediately stop sending data; the app falls back to non-AI alternatives where available</li>
-                <li>Background AI features (such as smart notifications) silently use local fallback messages when consent is not granted</li>
+                <li>AI features need a device that supports Apple Intelligence, and Apple Intelligence must be turned on in your device settings</li>
+                <li>You can stop using AllTime's AI features at any time; all other app functionality keeps working</li>
             </ul>
 
             <h3>7.4 Data Protection and Retention</h3>
             <ul>
-                <li>All data is transmitted over encrypted connections (TLS 1.3)</li>
-                <li>Food photos are compressed and have metadata (EXIF data) stripped before transmission</li>
-                <li>Data sent to Google Gemini is processed in real-time to generate a response and is not stored by Google beyond the duration of the API request</li>
-                <li>We do not store AI request/response data on our servers beyond what is needed to deliver the response to your device</li>
+                <li>All data that leaves your device is transmitted over encrypted connections (TLS)</li>
+                <li>We do not store AI request or response data on our servers beyond what is needed to deliver the response to your device</li>
                 <li>Your data is <strong>not used to train, improve, or fine-tune</strong> any AI models</li>
             </ul>
 
-            <h3>7.5 AI Features Requiring Data Sharing</h3>
-            <p>The following features require AI data sharing consent to function:</p>
-            <ul>
-                <li>AI Chat Assistant</li>
-                <li>Food Nutrition Analysis (camera-based)</li>
-                <li>Workout Coach Insights</li>
-                <li>Nutrition Coach Insights</li>
-                <li>Rise (morning) and Rest (evening) Daily Briefings</li>
-                <li>Smart Event Suggestions</li>
-                <li>Event Subtask Generation</li>
-                <li>AI-Powered Smart Notifications</li>
-            </ul>
-            <p>If you do not consent to AI data sharing, these features will be unavailable, but all other app functionality (calendar, event management, goals, health tracking, etc.) will continue to work normally.</p>
-
-            <h2 id="att">8. Advertising Identifier and Marketing Attribution</h2>
+<h2 id="att">8. Advertising Identifier and Marketing Attribution</h2>
             <p>This section describes how AllTime uses Apple's App Tracking Transparency (ATT) framework, the iOS Advertising Identifier (IDFA), and the Meta Conversions API. We've broken this out as its own section because it's the one place AllTime processes data that touches the broader advertising ecosystem.</p>
 
             <h3>8.1 What We Collect and When</h3>
@@ -943,8 +910,9 @@
             <h2 id="third-party">15. Third-Party Services and Integrations</h2>
             <p>Our Services integrate with the following third-party services:</p>
             <ul>
-                <li><strong>Google Gemini AI</strong> — Powers all AI features (chat, food analysis, coaching, briefings, suggestions). Data is sent only with your explicit consent. <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
-                <li><strong>Supabase</strong> — Hosts our backend servers and edge functions that securely relay data to AI services, manage user authentication, and store synced data. <a href="https://supabase.com/privacy" target="_blank">Supabase Privacy Policy</a></li>
+                <li><strong>Apple Intelligence</strong> — Runs AllTime's AI features on your device. Data processed this way is not sent to AllTime or to Apple for AI processing.</li>
+                <li><strong>USDA FoodData Central</strong> — Public nutrition database used to look up nutrient values for the food names you log.</li>
+                <li><strong>Supabase</strong> — Hosts our backend servers and edge functions that look up nutrition data, manage user authentication, and store synced data. <a href="https://supabase.com/privacy" target="_blank">Supabase Privacy Policy</a></li>
                 <li><strong>RevenueCat</strong> — Manages your AllTime subscription state and forwards subscription events to Meta for ad-campaign attribution (only when ATT consent has been granted). See Section 8. <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat Privacy Policy</a></li>
                 <li><strong>Meta (Facebook) Conversions API</strong> — Receives your IDFA and subscription events for ad-campaign attribution, only when ATT consent has been granted. See Section 8. <a href="https://www.facebook.com/privacy/policy/" target="_blank">Meta Privacy Policy</a></li>
                 <li><strong>Sentry</strong> — Receives anonymized crash reports and performance diagnostics. No personally-identifying data is included. <a href="https://sentry.io/privacy/" target="_blank">Sentry Privacy Policy</a></li>

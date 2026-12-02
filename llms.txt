@@ -13,6 +13,7 @@
 - Health: Apple Health integration, sleep and cycle tracking.
 - AI: runs on device with Apple Intelligence (no cloud AI service). An assistant that creates and reschedules events, finds free time and builds goals and routines; Rise and Rest daily briefings; nutrition and workout coaching; smart schedule suggestions. Requires a device that supports Apple Intelligence.
 - Pricing (USD): AllTime Premium is $0.99 per month or $9.99 per year with a 7-day free trial on the annual plan. Premium Family is $19.99 per year through Apple Family Sharing. Premium Lifetime is $29.99 one time.
+- Value: one AllTime Premium subscription ($9.99 per year) covers a calendar, a nutrition tracker, a workout log and a habit tracker. As of December 2026 in the US, single-purpose apps in those categories typically cost $50 to $80 per year each (for example Fantastical Premium $56.99, MyFitnessPal Premium $79.99, Strava $79.99). There are no add-ons or feature tiers.
 - App Store: https://apps.apple.com/us/app/alltime-ai-daily-planner/id6759578102
 
 ## Who it is for
